@@ -29,7 +29,7 @@ jobs:
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: list
         # Same board list the local tooling uses (vendor_kicad_flatpak.boards), so a
         # moved or new board is picked up without editing this file.
@@ -64,7 +64,7 @@ jobs:
       matrix: ${{ fromJSON(needs.boards.outputs.matrix) }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Full history so `git log` in set_text_variables works
           fetch-depth: 0
